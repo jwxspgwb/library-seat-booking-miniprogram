@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="card" wx:if="{{!unlocked}}">
+    <view class="card-title">管理员登录</view>
+    <input class="input" placeholder="管理员密码" password value="{{passwordInput}}" bindinput="onPasswordInput" />
+    <view class="btn" bindtap="onUnlock">进入管理端</view>
+    <view class="tip">演示密码：123456（utils/config.js 里改）。</view>
+  </view>
+
+  <view wx:if="{{unlocked}}">
+    <view class="card">
+      <view class="card-title">预约总览</view>
+      <view class="row">
+        <text class="label">日期</text>
+        <picker mode="selector" range="{{dates}}" range-key="label" value="{{dateIndex}}" bindchange="onDateChange">
+          <view class="picker">{{dates[dateIndex].label}}</view>
+        </picker>
+      </view>
+      <view class="stat" wx:for="{{stats}}" wx:key="areaName">
+        <text>{{item.areaName}}</text>
+        <text>{{item.used}} / {{item.total}} 已约</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">当天预约（{{bookings.length}} 条）</view>
+      <view class="booking-line" wx:for="{{bookings}}" wx:key="_id">
+        <view>
+          <view>{{item.areaName}} {{item.seatLabel}} · {{item.slotLabel}}</view>
+          <view class="tip">{{item.date}} · {{item.studentName}}（{{item.studentId}}）· {{item.status === 'active' ? '有效' : '已取消'}}</view>
+        </view>
+        <view class="mini-btn" wx:if="{{item.status === 'active'}}" bindtap="onCancelBooking" data-id="{{item._id}}">取消</view>
+      </view>
+      <view class="empty" wx:if="{{bookings.length === 0}}">这天暂无预约。</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">座位维护</view>
+      <view class="row">
+        <text class="label">区域</text>
+        <picker mode="selector" range="{{areas}}" range-key="name" value="{{areaIndex}}" bindchange="onAreaChange">
+          <view class="picker">{{areas[areaIndex].name}} · {{areas[areaIndex].desc}}</view>
+        </picker>
+      </view>
+      <view class="tip">点座位可停用 / 恢复，停用的座位显示“维护中”，不能预约。</view>
+      <view class="seat-grid">
+        <view
+          wx:for="{{seats}}"
+          wx:key="id"
+          class="seat {{item.disabled ? 'disabled' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onToggleSeat"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="btn btn-danger" bindtap="onClearAll">清空全部预约（含演示数据）</view>
+  </view>
+</view>
