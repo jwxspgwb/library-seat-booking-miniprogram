@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="card" wx:if="{{!user}}">
+    <view class="card-title">还没有登录</view>
+    <view class="tip">请先去“预约”页用学号 + 姓名登录。</view>
+    <view class="btn" bindtap="onGoBook">去登录预约</view>
+  </view>
+
+  <view wx:if="{{user}}">
+    <view class="card" wx:for="{{bookings}}" wx:key="_id">
+      <view class="booking-head">
+        <text class="booking-seat">{{areaName}} {{seatLabel}}</text>
+        <text class="booking-status">{{statusText}}</text>
+      </view>
+      <view class="tip">{{date}} · {{slotLabel}}</view>
+      <view class="tip">预约人：{{studentName}}（{{studentId}}）</view>
+      <view class="btn btn-danger" wx:if="{{statusNow === 'active'}}" bindtap="onCancel" data-id="{{_id}}">取消预约</view>
+    </view>
+    <view class="empty" wx:if="{{bookings.length === 0}}">暂无预约，去选个座位吧。</view>
+  </view>
+</view>

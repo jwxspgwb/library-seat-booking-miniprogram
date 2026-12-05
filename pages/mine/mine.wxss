@@ -1,0 +1,21 @@
+.booking-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.booking-seat {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.booking-status {
+  color: #1a7f4b;
+  font-size: 26rpx;
+}
+
+.btn-danger {
+  margin-top: 20rpx;
+  line-height: 72rpx;
+}
