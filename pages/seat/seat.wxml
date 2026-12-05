@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">{{areaName}} · {{areaDesc}}</view>
+    <view class="tip">{{dateLabel}} · {{slotLabel}}</view>
+  </view>
+
+  <view class="card">
+    <view class="legend">
+      <view class="legend-item"><view class="seat available"></view>可选</view>
+      <view class="legend-item"><view class="seat selected"></view>已选</view>
+      <view class="legend-item"><view class="seat occupied"></view>已约</view>
+      <view class="legend-item"><view class="seat mine"></view>我的</view>
+      <view class="legend-item"><view class="seat disabled"></view>维护</view>
+    </view>
+    <view class="seat-grid">
+      <view
+        wx:for="{{seats}}"
+        wx:key="id"
+        class="seat {{item.status}} {{item.id === selectedId ? 'selected' : ''}}"
+        data-seat="{{item}}"
+        bindtap="onTapSeat"
+      >{{item.label}}</view>
+    </view>
+    <view class="empty" wx:if="{{seats.length === 0}}">暂无座位数据</view>
+  </view>
+
+  <view class="btn {{selectedId ? '' : 'btn-disabled'}}" bindtap="onConfirm">确认预约</view>
+</view>
