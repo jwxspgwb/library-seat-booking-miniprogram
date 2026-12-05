@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="card" wx:if="{{!user}}">
+    <view class="card-title">登录</view>
+    <input class="input" placeholder="学号" value="{{studentIdInput}}" bindinput="onStudentIdInput" />
+    <input class="input" placeholder="姓名" value="{{nameInput}}" bindinput="onNameInput" />
+    <view class="btn" bindtap="onLogin">登录</view>
+    <view class="tip">演示版登录：学号 + 姓名保存在本机，未接学校统一身份认证。</view>
+  </view>
+
+  <view class="card" wx:if="{{user}}">
+    <view class="card-title">你好，{{user.studentName}}</view>
+    <view class="tip">学号：{{user.studentId}}</view>
+    <view class="link" bindtap="onLogout">换号登录</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">预约座位</view>
+    <view class="row">
+      <text class="label">楼层</text>
+      <picker mode="selector" range="{{floors}}" range-key="name" value="{{floorIndex}}" bindchange="onFloorChange">
+        <view class="picker">{{floors[floorIndex].name}} · {{floors[floorIndex].desc}}</view>
+      </picker>
+    </view>
+    <view class="row">
+      <text class="label">区域</text>
+      <picker mode="selector" range="{{areas}}" range-key="name" value="{{areaIndex}}" bindchange="onAreaChange">
+        <view class="picker">{{areas[areaIndex].name}} · {{areas[areaIndex].desc}}</view>
+      </picker>
+    </view>
+    <view class="row">
+      <text class="label">日期</text>
+      <picker mode="selector" range="{{dates}}" range-key="label" value="{{dateIndex}}" bindchange="onDateChange">
+        <view class="picker">{{dates[dateIndex].label}}</view>
+      </picker>
+    </view>
+    <view class="row">
+      <text class="label">时间段</text>
+      <picker mode="selector" range="{{slots}}" range-key="label" value="{{slotIndex}}" bindchange="onSlotChange">
+        <view class="picker">{{slots[slotIndex].label}} {{slots[slotIndex].time}}</view>
+      </picker>
+    </view>
+    <view class="btn" bindtap="onGoSeat">去选座</view>
+  </view>
+
+  <view class="tip">提示：同一座位、同一天、同一时间段只能约一次；过期自动变为“已完成”。</view>
+</view>

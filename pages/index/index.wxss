@@ -1,0 +1,31 @@
+.input {
+  border: 2rpx solid #ddd;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 20rpx;
+  background: #fff;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.label {
+  width: 120rpx;
+  color: #666;
+}
+
+.picker {
+  flex: 1;
+  border: 2rpx solid #ddd;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  background: #fff;
+}
+
+.link {
+  color: #1a7f4b;
+  margin-top: 16rpx;
+}
